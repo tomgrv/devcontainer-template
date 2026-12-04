@@ -2,10 +2,8 @@
 
 name: Publish templates
 
+# Manual only: templates are published on demand, not on every push to main.
 on:
-  push:
-    branches: [main]
-    paths: [src/**]
   workflow_dispatch:
 
 permissions:
