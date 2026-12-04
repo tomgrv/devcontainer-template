@@ -1,0 +1,53 @@
+# @format
+
+name: Test templates
+
+# Builds and starts each template under src/ with the devcontainer CLI, the
+# way `templates apply` + "Reopen in Container" would: image, features from
+# GHCR, then the lifecycle commands. A red run means a consumer's container
+# would not come up.
+on:
+    pull_request:
+        types: [opened, reopened, synchronize, ready_for_review]
+        paths:
+            - 'src/**'
+            - '.github/workflows/test-templates.yaml'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        strategy:
+            fail-fast: false
+            matrix:
+                template: [default]
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Install the devcontainer CLI
+              run: npm install -g @devcontainers/cli@0.91.0
+
+            # No template options yet, so the applied files are src/<template> as-is;
+            # a git repo because the lifecycle commands (githooks, gitversion) expect one.
+            - name: Lay out a workspace from the template
+              run: |
+                  ws="$RUNNER_TEMP/ws"
+                  cp -a "src/${{ matrix.template }}/." "$ws"
+                  git -C "$ws" init -q
+                  echo "WS=$ws" >> "$GITHUB_ENV"
+
+            - name: Build and start the container
+              run: devcontainer up --workspace-folder "$WS" --remove-existing-container
+
+            - name: Check the features' commands are on PATH
+              run: |
+                  devcontainer exec --workspace-folder "$WS" bash -lc \
+                      'for c in feature-configure git-integrate gitversion gv; do command -v "$c" || { echo "::error::$c missing"; exit 1; }; done'
