@@ -1,6 +1,6 @@
 # @format
 
-name: Publish templates
+name: Publish Templates
 
 # Manual only: templates are published on demand, not on every push to main.
 on:
@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   publish:
+    name: Publish templates
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
