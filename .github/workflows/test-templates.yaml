@@ -1,6 +1,6 @@
 # @format
 
-name: Test templates
+name: Test Templates
 
 # Builds and starts each template under src/ with the devcontainer CLI, the
 # way `templates apply` + "Reopen in Container" would: image, features from
@@ -23,6 +23,7 @@ concurrency:
 
 jobs:
     build:
+        name: Test template (${{ matrix.template }})
         runs-on: ubuntu-latest
         timeout-minutes: 30
         strategy:
