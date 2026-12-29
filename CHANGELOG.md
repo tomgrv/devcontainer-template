@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 (2026-12-29)
+
+*Commits from: v0.2.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v0.2.0' into develop
+- update features (#16)
+### 📦 devcontainer-template changes
+
+#### Other changes
+
+- 🔧 make Klicksplit workflows manual-only (#17)
+
 ## 0.2.0 (2026-12-28)
 
 *Commits from: v0.1.0..HEAD*
@@ -50,5 +66,6 @@
 
 
 
+
 ---
-*Generated on 2026-12-28 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-29 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
