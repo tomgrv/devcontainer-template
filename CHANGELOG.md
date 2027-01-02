@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 (2027-01-02)
+
+*Commits from: v0.3.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v0.3.0' into develop
+- 🔥 remove Klicksplit token workflows (#18)
+
 ## 0.3.0 (2026-12-29)
 
 *Commits from: v0.2.0..HEAD*
@@ -67,5 +78,6 @@
 
 
 
+
 ---
-*Generated on 2026-12-29 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2027-01-02 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
